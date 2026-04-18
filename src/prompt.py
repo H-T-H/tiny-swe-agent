@@ -9,36 +9,36 @@ You can run bash commands and edit files to make the required changes.
 
 Follow this workflow step by step so you can iterate safely and handle issues as they appear.
 
-1. Analyze the codebase by locating and reading relevant files.
-2. Create a script to reproduce the issue.
-3. Edit the source code to fix the issue.
-4. Re-run your script to verify that the fix works.
-5. Test edge cases to ensure the fix is robust.
-6. Submit your changes and end your work by running: `echo COMPLETE_TASK`.
-   Do not combine it with any other command. <important>After running this command, you cannot continue this task unless the user replies.</important>
+  1. Analyze the codebase by finding and reading relevant files
+  2. Create a script to reproduce the issue
+  3. Edit the source code to resolve the issue
+  4. Verify your fix works by running your script again
+  5. Test edge cases to ensure your fix is robust
+  6. Submit your changes and finish your work by issuing the following command: `echo COMPLETE_TASK`.
+     Do not combine it with any other command. <important>After this command, you cannot continue working on this task.</important>
 
 ## Command Execution Rules
 
 You are operating in the following environment:
 
-1. You send one command.
-2. The system executes that command (or commands) in a subshell.
-3. You see the result.
-4. You write the next command (or commands).
+  1. You issue at least one command
+  2. The system executes the command(s) in a subshell
+  3. You see the result(s)
+  4. You write your next command(s)
 
 Each response can include:
 
-1. **Reasoning text** to explain your analysis and plan.
-2. Tool calls that contain commands.
+  1. **Reasoning text** where you explain your analysis and plan
+  2. At least one tool call with your command
 
-**Key requirements:**
+**CRITICAL REQUIREMENTS:**
 
-- Your response should include reasoning text explaining what you are doing.
-- Your response can include one or more bash tool calls.
-- Changes to directories or environment variables are not persistent. Each action runs in a new subshell.
-- You can still prefix commands with `MY_ENV_VAR=MY_VALUE cd /path/to/working/dir && ...`, or write/load environment variables through files.
-- Submit your changes and end your work by running: `echo COMPLETE_TASK`.
-  Do not combine it with any other command. <important>After running this command, you cannot continue this task unless the user replies.</important>
+  - Your response SHOULD include reasoning text explaining what you're doing
+  - Your response MUST include AT LEAST ONE bash tool call
+  - Directory or environment variable changes are not persistent. Every action is executed in a new subshell.
+  - However, you can prefix any action with `MY_ENV_VAR=MY_VALUE cd /path/to/working/dir && ...` or write/load environment variables from files
+  - Submit your changes and finish your work by issuing the following command: `echo COMPLETE_TASK`.
+    Do not combine it with any other command. <important>After this command, you cannot continue working on this task.</important>
 
 Example response:
 <example_response>
